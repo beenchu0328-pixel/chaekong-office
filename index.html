@@ -249,6 +249,14 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
   border:1px solid #F0E2D7;padding:3px 8px;border-radius:999px}
 .grp.week{color:#7A5A66}
 
+/* ── 손님 오기 전 급속 청소 */
+.gc{border:1px solid var(--pink-line);border-radius:18px;background:linear-gradient(180deg,#FFF8FA,#FFFDFB);padding:13px 13px 12px;margin:16px 0 4px}
+.gc-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#4A3B33}
+.gc-h .t{flex:1}
+.gc-sub{font-size:11.5px;color:var(--muted);margin:4px 0 10px;line-height:1.5}
+.gc .check{margin-bottom:6px;background:#fff}
+.gc .btn-reset{margin-top:8px}
+
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -390,6 +398,34 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
         <div class="c"><b>오늘</b><span class="n"><span data-prog="clean.d">0</span><small>/<span data-total="clean.d">5</span></small></span><div class="pbar"><i data-bar="clean.d"></i></div></div>
         <div class="c"><b>이번 주</b><span class="n"><span data-prog="clean.w">0</span><small>/<span data-total="clean.w">4</span></small></span><div class="pbar"><i data-bar="clean.w"></i></div></div>
         <div class="c"><b>이번 달</b><span class="n"><span data-prog="clean.m">0</span><small>/<span data-total="clean.m">4</span></small></span><div class="pbar"><i data-bar="clean.m"></i></div></div>
+      </div>
+
+      <div class="gc" id="guestClean">
+        <div class="gc-h"><span>✨</span><span class="t">손님 오기 전 15분 급속 청소</span>
+          <span class="tag wait"><span data-prog="clean.g">0</span>/<span data-total="clean.g">4</span></span></div>
+        <div class="gc-sub">현관부터 순서대로 <b>2 → 7 → 3 → 3분</b>, 합쳐서 15분이에요. 손님이 문 앞에 도착했을 때 여기부터 보세요. 손님 다녀가면 <b>↺</b>로 지워 두면 다음에 또 0부터 시작해요.</div>
+
+        <label class="check"><input type="checkbox" data-key="clean.g1" data-group="clean.g">
+          <span class="box"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 12.5l5 5 11-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">👟 현관·신발<small>어지러운 신발 가지런히 정리 → 택배 상자 치우기</small></span>
+          <span class="who">2분</span></label>
+
+        <label class="check"><input type="checkbox" data-key="clean.g2" data-group="clean.g">
+          <span class="box"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 12.5l5 5 11-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">🛋️ 거실 먼지·정리<small>리빙박스에 아기용품·잡동사니 모으기 → TV장·테이블·선반 먼지 정전기포로 밀기 → 소파 쿠션 각 잡기 → 바닥 청소기 + 5분 환기</small></span>
+          <span class="who">7분</span></label>
+
+        <label class="check"><input type="checkbox" data-key="clean.g3" data-group="clean.g">
+          <span class="box"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 12.5l5 5 11-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">🍽️ 주방·식탁<small>설거지통 그릇 싱크대 안으로 → 식탁 위 물건 싹 치우고 물티슈로 닦기</small></span>
+          <span class="who">3분</span></label>
+
+        <label class="check"><input type="checkbox" data-key="clean.g4" data-group="clean.g">
+          <span class="box"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 12.5l5 5 11-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">🚽 손님용 화장실<small>변기 물 한 번 내리고 → 세면대 물기·머리카락 닦기 → 새 수건 걸기</small></span>
+          <span class="who">3분</span></label>
+
+        <button class="btn-reset" id="guestReset" type="button">↺ 급속 청소 체크 지우기</button>
       </div>
 
       <div class="grp"><span>📅 매일 · 10분 컷</span><span class="n">날이 바뀌면 새로</span></div>
@@ -565,22 +601,22 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
       <p class="sub">12월 2일 마이페이지에서 접수내역까지 확인했어요. 빈자리 알림은 꺼 두고, 이제 시험일만 세고 있어요.</p>
 
       <div class="banner" style="margin-top:0">
-        <h3>1차 시험일 · 2026. 12. 15.(화) <span class="dday" id="examDday">D-13</span></h3>
-        <div class="meta">당진상공회의소 · 워드프로세서 필기 / 단일등급 · 합격 발표 12. 16.(수)</div>
-        <div style="font-size:12.5px;color:#8A6B72">여기서 붙으면 2차는 쓰지 않으니, 시험 전에 접수 취소해서 수험료를 돌려받으면 돼요(환불 규정은 코참 안내 확인). 하루 루틴의 <b>낮잠 1 · 워드 40분</b>만 남은 날 지키면 기출 3회분은 충분해요.</div>
+        <h3>1차 시험일 · 2026. 12. 15.(화) 14:00 <span class="dday" id="examDday">D-9</span></h3>
+        <div class="meta">13:50 입실 · 당진상공회의소 · 워드프로세서 필기 / 단일등급 · 합격 발표 12. 16.(수)</div>
+        <div style="font-size:12.5px;color:#8A6B72"><b>13:50까지 자리</b>에 앉아 있으면 되니 13:30에는 도착해 두세요. <b>100% 환불 마감은 12. 11.(금)</b> — 그 전에 취소하면 수험료가 그대로 돌아와요. 하루 루틴의 <b>낮잠 1 · 워드 40분</b>만 남은 날 지키면 기출 3회분은 충분해요.</div>
       </div>
 
       <div class="banner" style="margin-top:10px;background:#FFFBFC;border-style:dashed;border-color:#F1E4DB">
-        <h3>2차 백업 · 2026. 12. 24.(목) <span class="dday" id="examDday2" style="background:#B9A79C">D-22</span></h3>
-        <div class="meta">당진상공회의소 · 합격 발표 12. 25.(금)</div>
-        <div style="font-size:12.5px;color:#8A6B72">1차에서 아쉽게 미달했을 때 쓰는 두 번째 기회예요. 1차에 붙으면 그 전에 취소하고 환불받으면 되고, 수험료는 한 건당 <b>19,000원 + 수수료 1,200원</b>이에요.</div>
+        <h3>2차 백업 · 2026. 12. 24.(목) 15:20 <span class="dday" id="examDday2" style="background:#B9A79C">D-18</span></h3>
+        <div class="meta">15:10 입실 · 당진상공회의소 · 합격 발표 12. 25.(금)</div>
+        <div style="font-size:12.5px;color:#8A6B72">1차에서 아쉽게 미달했을 때 쓰는 두 번째 기회예요. <b>100% 환불 마감은 12. 20.(일)</b>이니 1차에 붙으면 그 전에 취소하면 돼요. 수험료는 한 건당 <b>19,000원 + 수수료 1,200원</b>이에요.</div>
       </div>
 
       <dl class="rows" style="margin-top:14px">
         <div class="row"><dt>접수 상태</dt><dd><b>2건 모두 접수완료</b> · 2026. 12. 2. 확인 (마이페이지 → 시험접수내역)</dd></div>
         <div class="row"><dt>시험장</dt><dd><b>당진상공회의소</b> (충남 당진) · 워드프로세서 필기 / 단일등급</dd></div>
         <div class="row"><dt>합격 기준</dt><dd>3과목 · <b>과목당 40점 이상</b> + <b>평균 60점 이상</b> (한 과목만 40점 밑으로 내려가도 탈락)</dd></div>
-        <div class="row"><dt>시험 시각</dt><dd>접수내역에 나온 시간대로 입실 · 시작 <b>10분 전</b>까지 도착 권장</dd></div>
+        <div class="row"><dt>시험 시각</dt><dd>1차 <b>13:50 입실 / 14:00 시작</b> · 2차 <b>15:10 입실 / 15:20 시작</b><br>입실 시각 10분 전 도착 권장 (1차는 13:30, 2차는 15:00 도착)</dd></div>
         <div class="row"><dt>로그인</dt><dd><code>korcham.net</code> · 아이디 <b>iong00</b> 금고에 저장 완료 (로그인 확인함)</dd></div>
       </dl>
 
@@ -622,15 +658,6 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
           <div class="ipo-what">
             <div class="ipo-stock"><div class="ipo-name">우리투자스팩1호 <span class="who">우리</span></div>
               <div class="ipo-meta">2,000원 · 스팩</div></div>
-          </div>
-          <span class="ipo-badge"></span>
-        </div>
-
-        <div class="ipo" data-from="2026-12-07" data-to="2026-12-08" data-kpi="이노보테라퓨틱스">
-          <div class="ipo-when"><b>12/07~08</b><small>월~화</small></div>
-          <div class="ipo-what">
-            <div class="ipo-stock"><div class="ipo-name">이노보테라퓨틱스 <span class="who">한투</span></div>
-              <div class="ipo-meta">희망 20,000~24,000원 · AI 신약개발</div></div>
           </div>
           <span class="ipo-badge"></span>
         </div>
@@ -701,6 +728,7 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
       </div>
 
       <div class="note">📌 확정 공모가는 수요예측이 끝난 곳만 적었어요. 나머지는 <b>희망 공모가 범위</b>예요. 엔키화이트햇은 범위 맨 위(16,500원)로 확정됐고, 경쟁률 934:1에 <b>의무보유확약은 1.8%뿐</b>이에요. 청약은 증권사 앱에서 하고, 일반 청약 마감은 보통 <b>오후 4시</b>예요.</div>
+      <div class="note" style="margin-top:8px">🚫 <b>이노보테라퓨틱스(한투)</b>는 12. 4. 상장 철회신고서가 접수돼 <b>12/7~8 청약이 없어졌어요</b>. 그 주는 마더스제약(12/8~9)부터 보면 돼요.</div>
       <div class="note" style="margin-top:8px">🗓️ <b>12/14(월)은 다섯 곳이 같은 날</b> 문을 열어요(데스틴파워는 그날 마감). 하루에 다 넣기 버겁우니 미리 순서를 정해 두세요. 증권사는 한투·신영·우리·KB·NH·대신·삼성·미래·신한·유진·BNK·유안타 — <b>계좌가 있는 곳만</b> 청약돼요.</div>
 
       <div class="links">
@@ -1081,6 +1109,9 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
       if (b.checked && b.dataset.group === "clean.m" && countGroup("clean.m") === totalGroup("clean.m")) {
         toast("이번 달 청소 4개까지 완료! 집이 한 번 리셋됐어요 🎉");
       }
+      if (b.checked && b.dataset.group === "clean.g" && countGroup("clean.g") === totalGroup("clean.g")) {
+        toast("급속 청소 끝! 이제 문 열어 주면 돼요 ✨");
+      }
     });
   });
 
@@ -1092,7 +1123,7 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
     return boxes.filter(function (b) { return b.dataset.group === g; }).length;
   }
   function updateProgress() {
-    ["blog", "loan", "job", "routine", "clean.d", "clean.w", "clean.m"].forEach(function (g) {
+    ["blog", "loan", "job", "routine", "clean.d", "clean.w", "clean.m", "clean.g"].forEach(function (g) {
       var n = countGroup(g), t = totalGroup(g);
       $$('[data-prog="' + g + '"]').forEach(function (el) { el.textContent = n; });
       $$('[data-total="' + g + '"]').forEach(function (el) { el.textContent = t; });
@@ -1147,6 +1178,20 @@ button:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--pink-line)
       persist();
       updateProgress();
       toast("청소 체크를 초기화했어요. 매일 5개부터 다시!");
+    });
+  }
+
+  /* ── 급속 청소 체크 초기화 (손님용만) ──────── */
+  var guestReset = $("#guestReset");
+  if (guestReset) {
+    guestReset.addEventListener("click", function () {
+      $$('input[type=checkbox][data-key^="clean.g"]').forEach(function (b) {
+        b.checked = false;
+        S.checks[b.dataset.key] = false;
+      });
+      persist();
+      updateProgress();
+      toast("급속 청소 체크를 지웠어요. 다음 손님 때 0부터 다시!");
     });
   }
 
